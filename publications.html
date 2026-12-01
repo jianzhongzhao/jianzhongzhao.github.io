@@ -7,17 +7,59 @@
 body{font-size:16px;line-height:1.65}.wrap{width:calc(100% - 60px);max-width:1120px}.topbar{padding:9px 0}.topbar a{font-family:Georgia,serif;font-size:18px}.topbar .school-link{font-family:Arial,sans-serif;font-size:14px}.masthead{min-height:152px;align-items:flex-start;padding:10px 0 48px;gap:35px}.brand{font-size:50px;letter-spacing:-1px}.tagline{font-size:24px;margin-top:5px;white-space:nowrap}.affiliation{font-size:23px;max-width:370px;padding:9px 0 9px 20px}nav a{font-size:20px;padding:10px 34px;line-height:1.3}main{padding-top:40px}.slideshow{margin-bottom:48px}.slide-controls{justify-content:flex-start;padding:6px 12px}.slide-controls button{border:0;background:transparent}.home-grid{gap:28px}.section-title{font-size:20px;padding:5px 7px;margin-bottom:28px}.paper{margin-bottom:25px}.pub-grid{grid-template-columns:250px minmax(0,1fr) 250px;gap:28px}.pub-grid .section-title{font-size:19px}.year-links{grid-template-columns:repeat(4,1fr);padding:0 10px}.covers{grid-template-columns:1fr 1fr;gap:25px}.covers img{max-height:160px}.pub-grid h1{font-size:30px}.pub-grid h2{font-size:27px}.download-top{margin-bottom:36px}.download-item{border:0;padding:22px 0 30px}.download-item h2{font-style:italic;font-size:21px;margin-bottom:9px}.pill{font-size:15px}.people-summary h2{font-size:25px}@media(max-width:1100px){.wrap{max-width:960px}.brand{font-size:46px}.tagline{font-size:21px}.affiliation{font-size:20px;max-width:320px}.pub-grid{grid-template-columns:180px minmax(0,1fr) 180px;gap:24px}.year-links{grid-template-columns:repeat(3,1fr)}.covers{gap:16px}.covers img{height:auto}.cover-aside{grid-column:auto}.masthead{min-height:152px}}@media(max-width:800px){.pub-grid{grid-template-columns:140px minmax(0,1fr)}.cover-aside{grid-column:2}.year-links{grid-template-columns:repeat(2,1fr)}.covers{display:flex}.covers img{height:170px}.tagline{white-space:normal}.affiliation{font-size:17px;max-width:260px}.brand{font-size:42px}}@media(max-width:700px){.wrap{width:90%}.masthead{padding:22px 0;min-height:auto}.brand{font-size:40px}.tagline{font-size:20px}.affiliation{font-size:17px}.topbar a{font-size:16px}nav a{font-size:17px;padding:12px 17px}.pub-grid{display:block}.year-links{grid-template-columns:repeat(4,1fr)}.covers{display:flex}.cover-aside{margin-top:35px}main{padding-top:26px}.download-top{margin-bottom:25px}.section-title{font-size:20px}.slideshow{margin-bottom:30px}}
 </style></head><body><div class="topbar"><div class="wrap"><a href="https://www.shu.edu.cn/">SHANGHAI UNIVERSITY</a><a class="school-link" href="https://smes.shu.edu.cn/">School of Mechanics and Engineering Science</a></div></div><header class="wrap masthead"><div><a class="brand" href="index.html">Zhao Group</a><p class="tagline">Programmable Materials and Structures</p></div><div class="affiliation"><strong>Shanghai University</strong><br>School of Mechanics<br>and Engineering Science</div></header><nav aria-label="Main navigation"><div class="wrap"><a href="index.html">Home</a><a href="publications.html" aria-current="page">Publications</a><a href="people.html">People</a><a href="download.html">Download</a></div></nav><main class="wrap"><div class="pub-grid"><aside><h2 class="section-title">Publication Year</h2><div class="year-links"><!-- 年份由 JS 自动生成 --></div><p style="margin-top:25px"><a href="https://scholar.google.com/citations?hl=zh-CN&user=t7kMMUYAAAAJ">Google Scholar</a></p></aside><section><h1>Publications</h1><p>* Corresponding author; # Equal contribution.</p><p id="search-status" role="status"></p>
 <!-- 下方区域的内容将由 JS 动态渲染 -->
-</section><aside class="cover-aside"><h2 class="section-title">Cover Articles</h2><div class="covers"><a href="assets/image1.png"><img src="assets/image1.png" alt="Advanced Materials Interfaces cover"></a><a href="assets/image2.png"><img src="assets/image2.png" alt="Science China Materials cover"></a></div></aside></div></main><footer><div class="wrap"><div><strong>Zhao Group</strong><p>Programmable Materials and Structures</p></div><p>Shanghai Institute of Applied Mathematics and Mechanics<br>149 Yanchang Road, Shanghai 200072, China</p><p><a href="mailto:jianzhongzhao@shu.edu.cn">jianzhongzhao@shu.edu.cn</a><br><a href="https://scholar.google.com/citations?user=XInvj_AAAAAJ">Google Scholar</a></p></div></footer>
+</section><aside class="cover-aside"><h2 class="section-title">Cover Articles</h2><div class="covers" id="covers-container">
+    <!-- 封面图将由 JS 自动从 assets 文件夹拉取 -->
+</div></aside></div></main><footer><div class="wrap"><div><strong>Zhao Group</strong><p>Programmable Materials and Structures</p></div><p>Shanghai Institute of Applied Mathematics and Mechanics<br>149 Yanchang Road, Shanghai 200072, China</p><p><a href="mailto:jianzhongzhao@shu.edu.cn">jianzhongzhao@shu.edu.cn</a><br><a href="https://scholar.google.com/citations?user=XInvj_AAAAAJ">Google Scholar</a></p></div></footer>
 
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
     try {
-        // 1. 获取文章列表数据
+        // ==========================================
+        // 1. 自动拉取并渲染右侧的 Cover Articles
+        // ==========================================
+        async function loadCoverArticles() {
+            const coversContainer = document.getElementById('covers-container');
+            if (!coversContainer) return;
+            
+            try {
+                // 使用 GitHub API 获取 assets 文件夹下的文件列表
+                // 注意：如果你的仓库名不是 jianzhongzhao.github.io，请修改下方链接
+                const apiRes = await fetch('https://api.github.com/repos/jianzhongzhao/jianzhongzhao.github.io/contents/assets?ref=main');
+                
+                if (!apiRes.ok) throw new Error('无法获取封面图列表');
+                const files = await apiRes.json();
+
+                // 过滤出图片文件 (png, jpg, jpeg, webp)
+                let imageFiles = files.filter(file => /\.(png|jpe?g|webp)$/i.test(file.name));
+                
+                // 过滤掉 slideshow 专用图（如果不需要，可以保留，这里默认全部显示）
+                // 按文件名进行自然排序 (处理 image2.png 排在 image10.png 前面的问题)
+                imageFiles.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true, sensitivity: 'base'}));
+
+                // 生成 HTML 并插入
+                if (imageFiles.length > 0) {
+                    coversContainer.innerHTML = imageFiles.map(file => `
+                        <a href="${file.path}" target="_blank" rel="noopener">
+                            <img src="${file.path}" alt="Journal cover: ${file.name}">
+                        </a>
+                    `).join('');
+                } else {
+                    coversContainer.innerHTML = '<p style="font-size:14px; color:#666;">No covers found.</p>';
+                }
+            } catch (error) {
+                console.error('获取封面图失败:', error);
+                coversContainer.innerHTML = '<p style="font-size:14px; color:#666;">Covers unavailable.</p>';
+            }
+        }
+
+        // ==========================================
+        // 2. 获取文章列表并渲染
+        // ==========================================
         const pubRes = await fetch('publications.json');
         if (!pubRes.ok) throw new Error('无法加载 publications.json');
         const pubs = await pubRes.json();
 
-        // 2. 获取附件数据（PDF/Video）
+        // 获取附件数据（PDF/Video）
         let files = [];
         try {
             const fileRes = await fetch('folder-data.json', {cache:'no-cache'});
@@ -27,7 +69,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } catch(e) { console.warn('未找到 folder-data.json 或解析失败'); }
 
-        // 3. 按年份分组并排序
+        // 按年份分组并排序
         const pubsByYear = {};
         pubs.forEach(pub => {
             if (!pubsByYear[pub.year]) pubsByYear[pub.year] = [];
@@ -35,18 +77,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         const years = Object.keys(pubsByYear).sort((a, b) => b - a);
 
-        // 4. 渲染侧边栏年份导航
+        // 渲染侧边栏年份导航
         const yearLinksContainer = document.querySelector('.year-links');
         if (yearLinksContainer) {
             yearLinksContainer.innerHTML = years.map(y => `<a href="#year-${y}">${y}</a>`).join('');
         }
 
-        // 5. 渲染文章列表 HTML
+        // 渲染文章列表 HTML
         let html = '';
         years.forEach(year => {
             html += `<section class="year-section" id="year-${year}"><h2>${year}</h2>`;
             pubsByYear[year].forEach(pub => {
-                // 检查是否有封面图字段 (如果 JSON 里添加了 coverImage 属性)
+                // 如果 JSON 里包含 coverImage 字段，则在左侧文章列表中展示缩略图
                 const coverHtml = pub.coverImage ? `<img src="${pub.coverImage}" alt="Journal cover">` : '';
                 const paperClass = pub.coverImage ? 'paper with-cover' : 'paper';
                 
@@ -55,13 +97,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             html += `</section>`;
         });
         
-        // 将生成的列表插入到 #search-status 下方
         const searchStatus = document.getElementById('search-status');
         if (searchStatus) {
             searchStatus.insertAdjacentHTML('afterend', html);
         }
 
-        // 6. 为文章添加 PDF/Video 附件按钮
+        // 为文章添加 PDF/Video 附件按钮
         if (files.length > 0) {
             document.querySelectorAll('[data-paper-id]').forEach(article => {
                 const id = article.dataset.paperId;
@@ -86,7 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // 7. 处理搜索过滤
+        // 处理搜索过滤
         const query = new URLSearchParams(location.search).get('q')?.trim();
         if (query) {
             let count = 0;
@@ -100,6 +141,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             if (searchStatus) searchStatus.textContent = count + ' publication(s) matching “' + query + '”.';
         }
+
+        // 最后执行加载封面图的方法
+        loadCoverArticles();
 
     } catch (error) {
         console.error('Error:', error);

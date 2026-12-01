@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"slides":[{% assign separator = '' %}{% for file in site.static_files %}{% assign prefix = file.path | slice: 0, 8 %}{% assign ext = file.extname | downcase %}{% if prefix == '/slides/' %}{% if ext == '.png' or ext == '.jpg' or ext == '.jpeg' or ext == '.webp' or ext == '.gif' or ext == '.avif' %}{{ separator }}{{ file.path | relative_url | jsonify }}{% assign separator = ',' %}{% endif %}{% endif %}{% endfor %}],"downloads":[{% assign separator = '' %}{% for file in site.static_files %}{% assign prefix = file.path | slice: 0, 11 %}{% assign filename = file.name | downcase %}{% if prefix == '/downloads/' and filename != 'readme.md' and filename != '.gitkeep' %}{{ separator }}{"name":{{ file.name | jsonify }},"path":{{ file.path | relative_url | jsonify }}}{% assign separator = ',' %}{% endif %}{% endfor %}]}

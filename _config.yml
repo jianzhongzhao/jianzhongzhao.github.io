@@ -1,0 +1,7 @@
+title: Zhao Group
+url: "https://jianzhongzhao.github.io"
+baseurl: ""
+exclude:
+  - README.md
+  - slides/README.md
+  - downloads/README.md
